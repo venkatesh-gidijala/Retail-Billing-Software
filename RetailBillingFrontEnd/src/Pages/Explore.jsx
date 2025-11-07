@@ -15,8 +15,8 @@ export default function Explore() {
 
     return (
         <div className="flex gap-4 w-full bg-[#2c3335] p-4 cursor-pointer h-[calc(100vh-5rem)] overflow-hidden">
-            <div className="flex flex-col flex-2 gap-3 h-full">
-                <div className="border border-[#ccc] bg-[#2c3335] rounded-xl p-1 min-h-[260px] max-h-[260px] shadow-lg overflow-y-auto scrollbar-hide">
+            <div className="flex flex-col flex-2  h-full">
+                <div className="border border-[#ccc] bg-[#2c3335] rounded-t-xl p-1 min-h-[260px] max-h-[260px] shadow-lg overflow-y-auto scrollbar-hide">
                     <DisplayCategory
                         seletcedCategory={seletcedCategory}
                         setSelectedCategory={setSelectedCategory}
@@ -24,14 +24,14 @@ export default function Explore() {
                     />
                 </div>
 
-                <div className="border border-[#ccc] bg-[#2c3335] rounded-xl p-2 flex-1 shadow-lg overflow-y-auto scrollbar-hide">
+                <div className="border border-[#ccc] bg-[#2c3335] rounded-b-xl p-2 flex-1 shadow-lg overflow-y-auto scrollbar-hide">
                     <DisplayItems seletcedCategory={seletcedCategory}
                         setSelectedCategory={setSelectedCategory} />
                 </div>
             </div>
 
-            <div className="flex flex-col flex-[1.3] gap-3 h-full">
-                <div className="border border-[#ccc] bg-[#2c3335] rounded-xl p-5 min-h-[120px] shadow-lg">
+            <div className="flex flex-col flex-1  h-full">
+                <div className="border border-[#ccc] bg-[#2c3335] rounded-t-xl p-3 min-h-[100px] shadow-lg">
                     <CustomerForm
                         CustomerName={CustomerName}
                         phonenumber={phonenumber}
@@ -39,11 +39,14 @@ export default function Explore() {
                         setPhoneNumber={setPhoneNumber}
                     />
                 </div>
-                <div className="border border-[#ccc] bg-[#2c3335] rounded-xl p-5 flex-1 shadow-lg overflow-y-auto scrollbar-hide">
+                <div className="border border-[#ccc] bg-[#2c3335]  p-4 flex-1 shadow-lg overflow-y-auto scrollbar-hide">
                     <CartItems />
                 </div>
-                <div className="border border-[#ccc] bg-[#2c3335] rounded-xl p-5 min-h-[150px] shadow-lg">
-                    <Payment />
+                <div className="border border-[#ccc] bg-[#2c3335] rounded-b-xl p-5 min-h-[200px] shadow-lg">
+                    <Payment CustomerName={CustomerName}
+                        phonenumber={phonenumber}
+                        setCustomerName={setCustomerName}
+                        setPhoneNumber={setPhoneNumber} />
                 </div>
             </div>
         </div>

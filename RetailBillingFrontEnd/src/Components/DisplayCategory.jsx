@@ -1,7 +1,7 @@
 import React from "react";
 import "./../index.css";
 import SelectionCategoryCard from "./SelectionCategoryCard";
-import AllItemCategiry from "./AllItemCategiry";
+import { asserts } from "../assets/Assets";
 
 export default function DisplayCategory({ categories, seletcedCategory, setSelectedCategory }) {
     return (
@@ -14,11 +14,20 @@ export default function DisplayCategory({ categories, seletcedCategory, setSelec
                 className="flex-1 flex flex-wrap gap-3.5 items-start justify-start overflow-y-scroll scrollbar-thin 
                            scrollbar-thumb-gray-600 scrollbar-track-transparent scrollbar-hide"
             >
-                {/* <AllItemCategiry
-                    category={{ categoryName: "All Items" }}
-                    onClick={() => setSelectedCategory(null)}
-                    isSelected={!seletcedCategory}
-                /> */}
+                <div
+                    key="all"
+                >
+                    <SelectionCategoryCard
+                        category={{
+                            name: "All Items",
+                            imageUrl: asserts.logo3,
+                            items: categories.length,
+                        }}
+                        onClick={() => setSelectedCategory("")}
+                        isSelected={seletcedCategory === ""}
+                    />
+                </div>
+
 
                 {categories && categories.length > 0 ? (
                     categories.map((category, index) => (

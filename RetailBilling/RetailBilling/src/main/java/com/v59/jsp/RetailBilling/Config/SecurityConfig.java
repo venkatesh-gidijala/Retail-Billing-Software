@@ -39,8 +39,8 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http.cors(Customizer.withDefaults())
 			.csrf(AbstractHttpConfigurer::disable)
-			.authorizeHttpRequests(auth -> auth.requestMatchers("/login","/Category","/encode").permitAll()
-			.requestMatchers("/item").hasAnyRole("USER","ADMIN")
+			.authorizeHttpRequests(auth -> auth.requestMatchers("/login","/encode","/order").permitAll()
+			.requestMatchers("/item","/Category","/payment").hasAnyRole("USER","ADMIN")
 			.requestMatchers("/admin/**").hasRole("ADMIN")
 			.anyRequest().authenticated())
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

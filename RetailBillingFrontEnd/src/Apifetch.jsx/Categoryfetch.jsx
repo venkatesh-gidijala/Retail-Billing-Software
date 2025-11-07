@@ -20,6 +20,11 @@ export const DeleteCategory = async (categoryId) => {
 }
 
 export const FetchAllCategores = async () => {
-    return await axios.get('http://localhost:8080/api/v1.0/Category');
+    return await axios.get('http://localhost:8080/api/v1.0/Category', {
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + localStorage.getItem('token')
+        }
+    });
 }
 

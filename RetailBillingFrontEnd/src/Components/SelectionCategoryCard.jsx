@@ -4,7 +4,7 @@ export default function SelectionCategoryCard({ category, onClick, isSelected })
     return (
         <div
             onClick={onClick}
-            className={`relative w-[229px] h-[100px] rounded-xl p-3 shadow-md flex items-center gap-4 cursor-pointer 
+            className={`relative w-[255px] h-[100px] rounded-xl p-3 shadow-md flex items-center gap-4 cursor-pointer 
                         transition-all duration-200 hover:scale-[1.03] 
                         ${isSelected ? "ring-2 ring-green-400 shadow-lg" : "ring-1 ring-transparent"}`}
             style={{

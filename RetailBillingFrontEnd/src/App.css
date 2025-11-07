@@ -1,0 +1,21 @@
+/* Scrollable table container with hidden scrollbar */
+.table-container {
+    overflow-x: auto;
+    max-height: 70vh;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE 10+ */
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+.table-container::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
+}
+
+/* Optional: Hide print */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}

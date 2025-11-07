@@ -1,10 +1,16 @@
 import React from "react";
 import { Plus, ShoppingCart } from "lucide-react";
+import { categoryState } from "../Context/Appcontext";
 
 export default function ItemCartCard({ item }) {
+    const { AddToCart } = categoryState();
     const handleAddToCart = () => {
-        console.log(`${item.itemName} added to cart`);
-        alert(`${item.itemName} added to cart`);
+        AddToCart({
+            itemId: item.itemid,
+            itemName: item.itemName,
+            price: item.price,
+            Quantity: 1,
+        });
     };
 
     return (

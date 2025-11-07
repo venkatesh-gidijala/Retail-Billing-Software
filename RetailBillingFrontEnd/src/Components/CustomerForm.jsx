@@ -6,12 +6,10 @@ export default function CustomerForm({
     setCustomerName,
     setPhoneNumber,
 }) {
-
-
     return (
         <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-2">
-                <label className="text-sm text-gray-300">Customer Name</label>
+                <label className="text-sm text-white">Customer Name</label>
                 <input
                     type="text"
                     value={CustomerName}
@@ -23,7 +21,7 @@ export default function CustomerForm({
             </div>
 
             <div className="flex flex-col gap-2">
-                <label className="text-sm text-gray-300">Phone Number</label>
+                <label className="text-sm text-white">Phone Number</label>
                 <input
                     type="tel"
                     value={phonenumber}

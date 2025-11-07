@@ -1,15 +1,16 @@
 import React, { useState, useRef, useEffect } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLoaderData, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, UserRound } from "lucide-react";
 import { asserts } from "../assets/Assets";
 import { categoryState } from "../Context/Appcontext";
 
 export default function MenuBar() {
-    const { setAuthData } = categoryState();
+    const { setAuthData, Auth } = categoryState();
     const [menuOpen, setMenuOpen] = useState(false);
     const [userMenuOpen, setUserMenuOpen] = useState(false);
     const userMenuRef = useRef(null);
     const navigate = useNavigate();
+    const location = useLocation();
 
     const LogoutLogic = () => {
         localStorage.removeItem('token');
@@ -17,6 +18,7 @@ export default function MenuBar() {
         setAuthData(null, null);
         navigate('/login');
     }
+
 
     const toggleMenu = () => setMenuOpen(!menuOpen);
     const toggleUserMenu = () => setUserMenuOpen(!userMenuOpen);
@@ -30,6 +32,8 @@ export default function MenuBar() {
         document.addEventListener("mousedown", handleClickOutside);
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
+
+    const isAdmin = Auth.role === 'ROLE_ADMIN';
 
     return (
         <div className="fixed top-0 left-0 w-full h-20 bg-[#1e1e1e] text-gray-300 flex items-center justify-between shadow-md z-50 px-6 md:px-12">
@@ -61,30 +65,37 @@ export default function MenuBar() {
                     >
                         EXPLORE
                     </NavLink>
-                    <NavLink
-                        to="/manageitem"
-                        className={({ isActive }) =>
-                            isActive ? "text-yellow-400" : "hover:text-white"
-                        }
-                    >
-                        MANAGE ITEMS
-                    </NavLink>
-                    <NavLink
-                        to="/managecategory"
-                        className={({ isActive }) =>
-                            isActive ? "text-yellow-400" : "hover:text-white"
-                        }
-                    >
-                        MANAGE CATEGORIES
-                    </NavLink>
-                    <NavLink
-                        to="/manageuser"
-                        className={({ isActive }) =>
-                            isActive ? "text-yellow-400" : "hover:text-white"
-                        }
-                    >
-                        MANAGE USERS
-                    </NavLink>
+                    {
+                        isAdmin && (
+                            <>
+                                <NavLink
+                                    to="/manageitem"
+                                    className={({ isActive }) =>
+                                        isActive ? "text-yellow-400" : "hover:text-white"
+                                    }
+                                >
+                                    MANAGE ITEMS
+                                </NavLink>
+                                <NavLink
+                                    to="/managecategory"
+                                    className={({ isActive }) =>
+                                        isActive ? "text-yellow-400" : "hover:text-white"
+                                    }
+                                >
+                                    MANAGE CATEGORIES
+                                </NavLink>
+                                <NavLink
+                                    to="/manageuser"
+                                    className={({ isActive }) =>
+                                        isActive ? "text-yellow-400" : "hover:text-white"
+                                    }
+                                >
+                                    MANAGE USERS
+                                </NavLink>
+                            </>
+                        )
+                    }
+
                     <NavLink
                         to="/history"
                         className={({ isActive }) =>
